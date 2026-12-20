@@ -1,6 +1,4 @@
-Public source and publication date:
+<!-- For a new report, the JSON file already contains the date, summary and source.
+Mention any overlap with existing coverage here. For code changes, describe the change and how you tested it. -->
 
-What happened, and is this related to an existing report?
-
-- [ ] I checked the calendar for duplicates.
-- [ ] This change contains no private data or links to stolen material.
+- [ ] I checked for duplicates and included only public information.

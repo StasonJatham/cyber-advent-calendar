@@ -107,3 +107,49 @@ $('#up').onclick=e=>{e.preventDefault();archive.focus();archive.scrollIntoView()
 window.addEventListener('scroll',()=>$('#up').hidden=archive.getBoundingClientRect().top>-350,{passive:true})
 update()
 window.addEventListener('load',()=>requestAnimationFrame(route),{once:true})
+
+const dialog=$('#contribute'),form=$('#reportForm'),draft=$('#draft')
+function openForm(){
+ if(location.hash==='#contribute'&&!dialog.open)dialog.showModal()
+}
+$('#add').href='#contribute'
+window.addEventListener('hashchange',()=>{
+ if(location.hash!=='#contribute')dialog.close()
+ else openForm()
+})
+$('#closeForm').onclick=()=>dialog.close()
+dialog.onclose=()=>{
+ if(location.hash==='#contribute')history.replaceState(null,'',location.pathname+location.search)
+}
+$('#find').onclick=()=>{dialog.close();$('#browse').click()}
+function editing(on){
+ form.hidden=!on
+ draft.hidden=on
+ if(on)form.elements.namedItem('name').focus()
+ else $('#editor').focus()
+}
+$('#edit').onclick=()=>editing(true)
+form.onsubmit=e=>{
+ e.preventDefault()
+ const report=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]))
+ const error=message=>$('#formError').textContent=message
+ if(Object.values(report).some(v=>!v||/[<>\x00-\x1f]/.test(v)))return error('Complete each field using plain text on one line.')
+ report.day=Number(report.day)
+ if(Date.UTC(2026,11,report.day)>Date.now()+3600000)return error('Choose a reporting date that has already arrived.')
+ let u
+ try{u=new URL(report.url)}catch{return error('Enter a valid HTTPS source URL.')}
+ if(u.protocol!=='https:'||!u.hostname.includes('.')||u.username||u.password||u.hostname.endsWith('.example')||/\s/.test(report.url))return error('Enter a public HTTPS source URL.')
+ const key=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+ if(!key(report.name))return error('Enter an organization or campaign name.')
+ if(rows.some(({row,day})=>key(row.querySelector('h3').textContent)===key(report.name)&&(day===report.day||[...row.querySelectorAll('a')].some(a=>a.href===u.href))))return error('This name already appears on that day or with that source. Check the archive or suggest a correction.')
+ const slug=report.name.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,'-').slice(0,70).replace(/^-|-$/g,'')||'report'
+ const filename=slug+'-'+report.day+'.json'
+ const value=JSON.stringify(report,null,2)+'\n'
+ $('#editor').href='https://github.com/StasonJatham/cyber-advent-calendar/new/main?'+new URLSearchParams({filename:'reports/'+filename,value})
+ $('#download').href='data:application/json;charset=utf-8,'+encodeURIComponent(value)
+ $('#download').download=filename
+ $('#download').textContent='Download '+filename
+ error('')
+ editing(false)
+}
+openForm()

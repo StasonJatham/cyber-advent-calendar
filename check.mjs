@@ -39,3 +39,8 @@ if(process.argv[2])for(const file of ['index.html','calendar.js','theme.css','te
  const actual=(await response.text()).replace(/<a href="https:\/\/xmas\.karlcloud\.de\/cdn-cgi\/content\?id=[^"]+"[^>]*>[^<]*<\/a>/g,'')
  assert.ok(actual===expected,file)
 }
+assert(html.includes('id="contribute"'))
+for(const field of ['day','name','summary','source','url']){
+ assert(new RegExp('<(input|textarea) name="'+field+'"[^>]*required').test(html),field)
+}
+assert(html.includes('/issues/new?template=report.yml'))

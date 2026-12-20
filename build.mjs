@@ -51,7 +51,7 @@ writeFileSync('public/index.html',`<!doctype html>
 <main><div class="hero"><div><div class="eyebrow"><i></i> December 2026</div>
 <h1>Cyber Advent<br><span>Calendar</span></h1>
 <p>Explore cyberattacks and data breaches by the day they were reported.</p>
-<div class="actions"><a href="#archive" id="browse">Browse all ${data.length} reports ↓</a><a href="${repo}#add-a-report">Add a report ↗</a></div></div>
+<div class="actions"><a href="#archive" id="browse">Browse all ${data.length} reports ↓</a><a id="add" href="${repo}#add-a-report">Add a report +</a></div></div>
 <div class="art"><canvas aria-hidden="true" hidden></canvas><img src="/terminal.svg" alt="Pixel art computer in a Santa hat" fetchpriority="high"></div></div>
 <section id="calendar"><div class="bar"><h2>December 2026</h2><span>${data.length} reports <em>·</em> ${(data.length/last).toFixed(2)} per day</span></div>
 <div id="doors">${doors}</div></section>
@@ -68,5 +68,25 @@ writeFileSync('public/index.html',`<!doctype html>
 <p class="contribute">Missing a report? <a href="${repo}#add-a-report">Contribute on GitHub ↗</a></p>
 ${archive}
 </section></main>
+<dialog id="contribute" aria-labelledby="formtitle">
+<div class="bar"><h2 id="formtitle">Add a report</h2><button aria-label="Close form" id="closeForm">✕</button></div>
+<p>Use public information only. Check the <a href="#archive" id="find">archive</a> for duplicates first.</p>
+<form id="reportForm" method="dialog">
+<label>Organization or campaign<input name="name" required maxlength="160" autofocus></label>
+<label>Day reported in December 2026<input name="day" type="number" inputmode="numeric" min="1" max="31" required></label>
+<label>What happened? <span>Brief summary in English</span><textarea name="summary" rows="3" maxlength="800" required></textarea></label>
+<label>Source name<input name="source" required maxlength="100" placeholder="Publisher or organization"></label>
+<label>Public source link<input name="url" type="url" required maxlength="2048" placeholder="https://"></label>
+<p id="formError" role="alert"></p>
+<button type="submit">Prepare GitHub draft →</button>
+</form>
+<div id="draft" hidden>
+<p>Review the file on GitHub. Fork if asked, then choose <strong>Propose changes</strong> and <strong>Create pull request</strong>.</p>
+<a id="editor" target="_blank" rel="noopener noreferrer">Open GitHub editor ↗</a>
+<p>If the editor opens empty, download this file and add it to <code>reports/</code>.</p>
+<a id="download"></a><button id="edit">Edit details</button>
+</div>
+<p>Prefer a quick tip? <a href="${repo}/issues/new?template=report.yml">Suggest a report on GitHub ↗</a></p>
+</dialog>
 <a id="up" href="#archive" hidden aria-label="Back to filters">↑</a><div id="toast" role="status"></div>
 </body></html>`)

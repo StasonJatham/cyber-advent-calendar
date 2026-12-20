@@ -103,3 +103,17 @@ article{grid-template-columns:1fr;gap:5px;padding:17px 0}article p{margin-top:7p
 .actions a,.contribute a{display:flex;align-items:center;min-height:44px}
 .contribute{gap:6px;color:var(--sub);margin-bottom:14px}
 @media(max-width:760px){.actions{justify-content:center;gap:4px 12px}.actions #browse{font-size:14px;padding:0 12px}}
+dialog{width:min(94%,510px);max-height:92dvh;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,4vw,26px);background:var(--panel);color:var(--fg);overscroll-behavior:contain}
+dialog::backdrop{background:#08091dc9}
+body:has(dialog[open]){overflow:hidden}
+dialog .bar{margin-bottom:6px}
+dialog p,dialog label{font-size:14px}
+dialog p{color:var(--sub);margin:10px 0}
+dialog label{display:block;font-weight:600;margin:12px 0}
+dialog label span{color:var(--sub);font-weight:400}
+dialog input,dialog textarea{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid var(--line);border-radius:8px;font:16px system-ui;background:var(--bg);color:var(--fg)}
+dialog input{height:44px}
+dialog input:focus,dialog textarea:focus{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+dialog button[type=submit],#editor{display:block;background:var(--accent);color:var(--bg);width:100%;text-align:center;border-radius:10px;padding:12px}
+#download{display:block;overflow-wrap:anywhere;padding:10px 0}
+#formError{font-weight:600;color:var(--fg)}

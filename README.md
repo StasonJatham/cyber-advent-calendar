@@ -1,41 +1,29 @@
-# Cyber Advent Calendar 2026
+# Cyber Advent Calendar 2026 · Cyberattacks and data breaches
 
-[Open the calendar](https://xmas.karlcloud.de/) · [Builds](https://github.com/StasonJatham/cyber-advent-calendar/actions/workflows/calendar.yml)
+[**Explore the calendar**](https://xmas.karlcloud.de/) · [**Add a report**](https://xmas.karlcloud.de/#contribute) · [Suggest a correction](https://github.com/StasonJatham/cyber-advent-calendar/issues/new?template=report.yml)
 
-Browse public cybersecurity reports by the day they were published or customers were notified in December 2026. A supplier breach can trigger several notices. Each day counts all reports, including regulatory filings. Several reports may describe the same incident.
+Search public cybersecurity reports from December 2026 by date, organization or source. The calendar covers data breaches, ransomware, phishing campaigns, service disruptions and customer notifications worldwide.
+
+[![December 2026 Cyber Advent Calendar with the latest report count](https://xmas.karlcloud.de/cyber-advent-linkedin.png)](https://xmas.karlcloud.de/)
 
 ## Add a report
 
-1. Search the [archive](https://xmas.karlcloud.de/#archive) for the organization and incident first.
-2. [Create a report on GitHub](https://github.com/StasonJatham/cyber-advent-calendar/new/main/reports). Sign in and fork if prompted. Name the file after the organization and date, for example `example-library-12.json`.
-3. Paste this example and replace all five values.
+1. [Search the archive](https://xmas.karlcloud.de/#archive) for the organization.
+2. [Fill in the five fields](https://xmas.karlcloud.de/#contribute). The calendar generates the file and filename for you.
+3. Review the draft on GitHub, fork if prompted, then **Propose changes** and **Create pull request**.
 
-```json
-{
-  "day": 12,
-  "name": "Example Library",
-  "summary": "The library reported a disruption to its online catalog. It said it was still investigating whether personal data was affected.",
-  "source": "Example Library",
-  "url": "https://library.example/security-notice"
-}
-```
+No local setup required. You can also [send a public tip without a pull request](https://github.com/StasonJatham/cyber-advent-calendar/issues/new?template=report.yml). Include a reputable source and leave out personal details or leaked material.
 
-4. Choose **Commit changes** or **Propose changes**, then **Create pull request**. Include the publication date and explain any overlap with another report. No local setup is required.
+## How to read the data
 
-Use an integer from 1 to 31 for the December reporting day. Cite a public HTTPS link to an official notice or reputable news report. Write a short original summary in English. Distinguish allegations from confirmed facts. Never submit stolen data, private emails, credentials, personal details, exploit instructions or links to criminal sites. For corrections, edit the existing entry and explain the change.
+Each entry uses the publication or notification date. A single supplier breach can generate several reports. Daily totals include regulatory filings, follow-up coverage and customer notices. They measure reporting volume, not the number of unique attacks.
 
-## Build and review
+[Browse December 18](https://xmas.karlcloud.de/#dec-18) · [Download the JSON dataset](https://xmas.karlcloud.de/reports.json) · [View individual contributions](reports/)
 
-Use Node.js 24, ImageMagick, librsvg and a POSIX shell. On Ubuntu install `imagemagick librsvg2-bin`. With TMPDIR set to a writable temporary directory, run:
+Each JSON row contains the December day, organization or campaign, report type, English summary and source pairs. Original sources may be in other languages.
 
-```sh
-node build.mjs
-sh social.sh
-node check.mjs
-```
+## Development
 
-Open `public/index.html`. The original December snapshot lives in `archive.json`. Its rows contain day, organization, category, note and an array of source pairs. New reports belong in `reports/`. The build generates the combined JSON, static HTML and LinkedIn artwork. Run `node art.mjs` only if editing the pixel illustrations.
+[Contribution guide and build instructions](CONTRIBUTING.md) · [GitHub Actions](https://github.com/StasonJatham/cyber-advent-calendar/actions/workflows/calendar.yml)
 
-Pull requests build without deployment credentials. Review the sources, dates and changes before merging. Only the production job on main publishes the checked static files to Cloudflare Pages. The Share button links to the selected date. The calendar has 24 Advent doors and expands for later December reports.
-
-Jersey 10 is distributed under the [SIL Open Font License](public/OFL.txt).
+Pull requests run automated checks. After review and merge, the main branch rebuilds the calendar and publishes to Cloudflare Pages.
