@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+const data=JSON.parse(readFileSync('public/reports.json'))
+const filings=data.filter(r=>r[2]==='US filing')
+assert.equal(filings.length,393)
+assert.equal(new Set(filings.map(r=>r[4][0][1])).size,393)
+const reports=data.filter(r=>r[2]!=='US filing')
+const days=new Set(reports.map(r=>r[0]))
+assert(days.size>=20)
+for(const [d,name,kind,note,refs] of data){
+  assert(d>=1&&d<=31&&name&&kind&&note)
+  assert(refs.length||name==='asgoodasnew')
+  for(const [,url] of refs)assert.equal(new URL(url).protocol,'https:')
+}
+const html=readFileSync('public/index.html','utf8')
+assert.equal(html.match(/<article /g).length,data.length)
+assert.equal(html.match(/data-date=/g).length,days.size)
+assert(html.includes(reports.length+' cyber reports in '+Math.max(...days)+' days'))
+assert(html.includes('github.com/StasonJatham/cyber-advent-calendar#add-a-report'))
+for(const d of days)assert(html.includes('data-date="'+d+'"'))
+assert(!html.includes('<select'))
+assert(html.includes('"inLanguage":"en"'))
+assert.doesNotMatch(html,/lang="de"|notes are in German|\b(?:Betroffene|Meldung|Zugriff|Einreichung|Datenarten|Schreiben)\b/)
+assert(html.includes('https://xmas.karlcloud.de/cyber-advent-linkedin.png'))
+const card=readFileSync('public/cyber-advent-linkedin.png')
+assert.equal(card.readUInt32BE(16),1200)
+assert.equal(card.readUInt32BE(20),627)
+if(process.argv[2])for(const file of ['index.html','calendar.js','theme.css','terminal.svg','reports.json','cyber-advent-linkedin.png','robots.txt','sitemap.xml','jersey.ttf']){
+ const response=await fetch(new URL(file==='index.html'?'/':file,process.argv[2]))
+ assert.equal(response.status,200,file)
+ if(file!=='index.html'){
+   assert.deepEqual(Buffer.from(await response.arrayBuffer()).compare(readFileSync('public/'+file)),0,file)
+   continue
+ }
+ const expected=readFileSync('public/'+file,'utf8')
+ // Cloudflare adds a hidden bot detection link at variable positions.
+ const actual=(await response.text()).replace(/<a href="https:\/\/xmas\.karlcloud\.de\/cdn-cgi\/content\?id=[^"]+"[^>]*>[^<]*<\/a>/g,'')
+ assert.ok(actual===expected,file)
+}

@@ -1,0 +1,27 @@
+import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const rows=JSON.parse(readFileSync('archive.json'))
+const key=name=>name.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+const seen=new Set(rows.flatMap(([day,name,,,refs])=>[day,...refs.map(r=>r[1])].map(id=>key(name)+'/'+id)))
+for(const file of readdirSync('reports',{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name,'en'))){
+ const path='reports/'+file.name
+ assert(file.isFile()&&/^[a-z0-9-]+\.json$/.test(file.name),path+' must be a regular lowercase .json file')
+ const entry=JSON.parse(readFileSync(path))
+ const {day,name,summary,source,url}=entry
+ assert.deepEqual(Object.keys(entry).sort(),['day','name','source','summary','url'],path+' has missing or unknown fields')
+ assert(Number.isInteger(day)&&day>=1&&day<=31&&Date.UTC(2026,11,day)<=Date.now()+3600000,path+' requires a December 2026 reporting day that has arrived in Berlin')
+ for(const [field,max] of Object.entries({name:160,summary:800,source:100,url:2048})){
+   const value=entry[field]
+   assert(typeof value==='string'&&value.trim()===value&&value.length&&value.length<=max&&!/[\x00-\x1f<>]/.test(value),path+' invalid '+field)
+ }
+ const u=new URL(url)
+ assert(u.protocol==='https:'&&u.hostname.includes('.')&&!u.username&&!u.password&&!u.hostname.endsWith('.example')&&!/\s/.test(url),path+' requires a public HTTPS source')
+ assert(key(name),path+' invalid name')
+ for(const id of [day,url]){
+   const k=key(name)+'/'+id
+   assert(!seen.has(k),path+' repeats an organization on the same day or with the same source URL')
+   seen.add(k)
+ }
+ rows.push([day,name,'Report',summary,[[source,url]]])
+}
+writeFileSync('public/reports.json',JSON.stringify(rows))

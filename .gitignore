@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+linkedin.txt
+.DS_Store
+public/index.html
+public/reports.json
+public/*.png

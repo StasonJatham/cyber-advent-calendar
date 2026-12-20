@@ -1,0 +1,58 @@
+name: Calendar
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node build.mjs
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends imagemagick librsvg2-bin
+      - run: TMPDIR="$RUNNER_TEMP" sh social.sh && node check.mjs
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: site
+          path: public/
+          retention-days: 1
+
+  publish:
+    needs: build
+    if: github.repository == 'StasonJatham/cyber-advent-calendar' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    environment: production
+    concurrency: pages-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: site
+          path: public/
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm install --no-audit --no-fund --no-save wrangler@4.176.0
+      - name: Publish latest main to Cloudflare Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$head" != "$GITHUB_SHA" ]; then echo "Skipping superseded revision"; exit 0; fi
+          node_modules/.bin/wrangler pages deploy public --project-name karlcloud-xmas --branch main --commit-hash "$GITHUB_SHA"
