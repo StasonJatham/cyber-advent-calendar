@@ -2,7 +2,7 @@
 
 [**Explore the calendar**](https://xmas.karlcloud.de/) · [**Add a report**](https://xmas.karlcloud.de/#contribute) · [Suggest a correction](https://github.com/StasonJatham/cyber-advent-calendar/issues/new?template=report.yml)
 
-Search public cybersecurity reports from December 2026 by date, organization or source. The calendar covers data breaches, ransomware, phishing campaigns, service disruptions and customer notifications worldwide.
+Search public cybersecurity reports from December 1–24, 2026 by date, organization or source. The calendar covers data breaches, ransomware, phishing campaigns, service disruptions and customer notifications worldwide.
 
 [![December 2026 Cyber Advent Calendar with the latest report count](https://xmas.karlcloud.de/cyber-advent-linkedin.png)](https://xmas.karlcloud.de/)
 

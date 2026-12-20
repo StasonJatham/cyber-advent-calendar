@@ -17,7 +17,7 @@ const snow=icon('<path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M
 const moon=icon('<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/>')
 const sun=icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>')
 const share=icon('<path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/>')
-const doors=Array.from({length:Math.max(24,last)},(_,i)=>{
+const doors=Array.from({length:24},(_,i)=>{
  const d=i+1,n=count(d)
  const inner='<b>'+num(d)+'</b><img alt="" src="gift'+(i%8)+'.svg"><strong>'+ escape(highlights[i]||data.find(r=>r[0]===d)?.[1]||'Closed')+'</strong><small>'+(n?n+(n===1?' report ↗':' reports ↗'):'No reports')+'</small>'
  return n?'<a href="#dec-'+d+'" data-date="'+d+'">'+inner+'</a>':'<div>'+inner+'</div>'
@@ -53,7 +53,7 @@ writeFileSync('public/index.html',`<!doctype html>
 <p>Explore cyberattacks and data breaches by the day they were reported.</p>
 <div class="actions"><a href="#archive" id="browse">Browse all ${data.length} reports ↓</a><a id="add" href="${repo}#add-a-report">Add a report +</a></div></div>
 <div class="art"><canvas aria-hidden="true" hidden></canvas><img src="/terminal.svg" alt="Pixel art computer in a Santa hat" fetchpriority="high"></div></div>
-<section id="calendar"><div class="bar"><h2>December 2026</h2><span>${data.length} reports <em>·</em> ${(data.length/last).toFixed(2)} per day</span></div>
+<section id="calendar"><div class="bar"><h2>December 1–24, 2026</h2><span>${data.length} reports <em>·</em> ${(data.length/last).toFixed(2)} per day</span></div>
 <div id="doors">${doors}</div></section>
 <section id="archive" tabindex="-1">
 <div class="bar"><h2>Report archive</h2><a href="#calendar">Calendar ↑</a></div>
@@ -73,7 +73,7 @@ ${archive}
 <p>Use public information only. Check the <a href="#archive" id="find">archive</a> for duplicates first.</p>
 <form id="reportForm" method="dialog">
 <label>Organization or campaign<input name="name" required maxlength="160" autofocus></label>
-<label>Day reported in December 2026<input name="day" type="number" inputmode="numeric" min="1" max="31" required></label>
+<label>Day reported (December 1–24, 2026)<input name="day" type="number" inputmode="numeric" min="1" max="24" required></label>
 <label>What happened? <span>Brief summary in English</span><textarea name="summary" rows="3" maxlength="800" required></textarea></label>
 <label>Source name<input name="source" required maxlength="100" placeholder="Publisher or organization"></label>
 <label>Public source link<input name="url" type="url" required maxlength="2048" placeholder="https://"></label>

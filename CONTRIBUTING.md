@@ -22,7 +22,7 @@ The form prepares one JSON file. Review it in GitHub, fork if prompted, propose 
 
 4. Choose **Commit changes** or **Propose changes**, then **Create pull request**. Include the publication date and explain any overlap with another report. No local setup is required.
 
-Use an integer from 1 to 31 for the December reporting day. Cite a public HTTPS link to an official notice or reputable news report. Write a short original summary in English. Distinguish allegations from confirmed facts. Never submit stolen data, private emails, credentials, personal details, exploit instructions or links to criminal sites. For corrections, edit the existing entry and explain the change.
+Use an integer from 1 to 24 for the December reporting day. Cite a public HTTPS link to an official notice or reputable news report. Write a short original summary in English. Distinguish allegations from confirmed facts. Never submit stolen data, private emails, credentials, personal details, exploit instructions or links to criminal sites. For corrections, edit the existing entry and explain the change.
 
 ## Build and review
 
