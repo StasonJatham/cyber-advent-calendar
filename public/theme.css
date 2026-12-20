@@ -88,9 +88,8 @@ h2{font-size:32px}.bar{margin-bottom:13px}.bar span{font-size:13px}em{margin:0 2
 #doors>*{padding:12px}#doors b{font-size:38px}#doors strong{font-size:14px}
 #calendar{padding-top:18px}#archive{margin-top:54px}
 article{grid-template-columns:1fr;gap:5px;padding:17px 0}article p{margin-top:7px}article small{display:block;margin:4px 0}time{font-size:14px}
-#types{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-#types button{grid-column:span 2;padding:0 3px}
-#types button:nth-last-child(-n+2){grid-column:span 3}
+#types{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px}
+#types button{padding:0 3px;font-size:13px;line-height:1.2}
 #clear,#choose{padding:0 10px}
 #status{margin-top:7px}
 .tools label{padding:0 10px;gap:8px}.refs{flex-direction:row;gap:0 15px;flex-wrap:wrap}

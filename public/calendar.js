@@ -60,7 +60,7 @@ function update(){
  const term=query.value.trim().toLowerCase()
  let total=0
  for(const item of rows){
-   const matches=[true,item.kind!=='US filing',item.kind==='Campaign',item.kind==='Customer notice',item.kind==='US filing']
+   const matches=[true,item.kind==='Campaign',item.kind==='Customer notice']
    item.row.hidden=!!((day&&day!==item.day)||!matches[type]||!item.text.includes(term))
    if(!item.row.hidden)total++
  }
@@ -70,7 +70,7 @@ function update(){
  $('#prev').disabled=day===1
  $('#next').disabled=day===dates.length-1
  $('#clear').hidden=!(day||type||query.value)
- $('#status').textContent=total?total+' record'+(total===1?'':'s')+(day?' on December '+day:''):'No matches. Try another date or clear filters.'
+ $('#status').textContent=total?total+' report'+(total===1?'':'s')+(day?' on December '+day:''):'No matches. Try another date or clear filters.'
 }
 function selectDay(d){
  day=d;expand(false);update()
@@ -86,7 +86,7 @@ function reset(){query.value='';type=0;selectDay(0)}
 $('#clear').onclick=()=>{reset();query.focus({preventScroll:true})}
 $('#browse').onclick=()=>{type=day=0;query.value='';expand(false);update()}
 function openDay(d){
- query.value='';type=1;selectDay(d)
+ query.value='';type=0;selectDay(d)
  archive.focus({preventScroll:true});archive.scrollIntoView()
 }
 function route(){

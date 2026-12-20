@@ -2,7 +2,7 @@
 
 [Open the calendar](https://xmas.karlcloud.de/) · [Builds](https://github.com/StasonJatham/cyber-advent-calendar/actions/workflows/calendar.yml)
 
-Browse public cybersecurity reports by the day they were published or customers were notified in December 2026. A supplier breach can trigger several notices. The totals count reports. US regulatory filings are tracked separately.
+Browse public cybersecurity reports by the day they were published or customers were notified in December 2026. A supplier breach can trigger several notices. Each day counts all reports, including regulatory filings. Several reports may describe the same incident.
 
 ## Add a report
 

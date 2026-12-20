@@ -2,7 +2,7 @@ set -eu
 export MAGICK_TEMPORARY_PATH="$TMPDIR"
 base=$(mktemp -d "$TMPDIR/advent.XXXXXXXX")
 trap 'rm -f "$base/scene.png"; rmdir "$base"' EXIT
-count=$(node -p "require('./public/reports.json').filter(r=>r[2]!=='US filing').length")
+count=$(node -p "require('./public/reports.json').length")
 days=$(node -p "Math.max(...require('./public/reports.json').map(r=>r[0]))")
 tool=magick
 command -v magick >/dev/null || tool=convert

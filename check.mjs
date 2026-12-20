@@ -1,11 +1,8 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const data=JSON.parse(readFileSync('public/reports.json'))
-const filings=data.filter(r=>r[2]==='US filing')
-assert.equal(filings.length,393)
-assert.equal(new Set(filings.map(r=>r[4][0][1])).size,393)
-const reports=data.filter(r=>r[2]!=='US filing')
-const days=new Set(reports.map(r=>r[0]))
+const days=new Set(data.map(r=>r[0]))
+assert(data.length>=805)
 assert(days.size>=20)
 for(const [d,name,kind,note,refs] of data){
   assert(d>=1&&d<=31&&name&&kind&&note)
@@ -15,9 +12,14 @@ for(const [d,name,kind,note,refs] of data){
 const html=readFileSync('public/index.html','utf8')
 assert.equal(html.match(/<article /g).length,data.length)
 assert.equal(html.match(/data-date=/g).length,days.size)
-assert(html.includes(reports.length+' cyber reports in '+Math.max(...days)+' days'))
+assert(html.includes(data.length+' cyber reports in '+Math.max(...days)+' days'))
 assert(html.includes('github.com/StasonJatham/cyber-advent-calendar#add-a-report'))
-for(const d of days)assert(html.includes('data-date="'+d+'"'))
+assert(!html.includes("data-kind=\"US filing\"") && !html.includes("US filings") && !html.includes("${data.length}"))
+for(const d of days){
+ const door=html.split('data-date="'+d+'"')[1]?.split('</a>')[0]
+ const n=data.filter(r=>r[0]===d).length
+ assert(door?.includes('<small>'+n+' report'),'Wrong count on December '+d)
+}
 assert(!html.includes('<select'))
 assert(html.includes('"inLanguage":"en"'))
 assert.doesNotMatch(html,/lang="de"|notes are in German|\b(?:Betroffene|Meldung|Zugriff|Einreichung|Datenarten|Schreiben)\b/)
