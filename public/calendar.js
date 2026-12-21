@@ -140,7 +140,7 @@ form.onsubmit=e=>{
  try{u=new URL(report.url)}catch{return error('Enter a valid HTTPS source URL.')}
  if(u.protocol!=='https:'||!u.hostname.includes('.')||u.username||u.password||u.hostname.endsWith('.example')||/\s/.test(report.url))return error('Enter a public HTTPS source URL.')
  const key=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
- if(!key(report.name))return error('Enter the affected company name.')
+ if(!key(report.name))return error('Enter the affected organization name.')
  if(rows.some(({row,day})=>key(row.querySelector('h3').textContent)===key(report.name)&&(day===report.day||[...row.querySelectorAll('a')].some(a=>a.href===u.href))))return error('This name already appears on that day or with that source. Check the archive or suggest a correction.')
  const slug=report.name.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,'-').slice(0,70).replace(/^-|-$/g,'')||'report'
  const filename=slug+'-'+report.day+'.json'
