@@ -60,7 +60,7 @@ function update(){
  const term=query.value.trim().toLowerCase()
  let total=0
  for(const item of rows){
-   const matches=[true,item.kind==='Campaign',item.kind==='Customer notice']
+   const matches=[true,item.kind==='Customer notice']
    item.row.hidden=!!((day&&day!==item.day)||!matches[type]||!item.text.includes(term))
    if(!item.row.hidden)total++
  }

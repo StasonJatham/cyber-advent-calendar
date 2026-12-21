@@ -1,7 +1,7 @@
 {
   "day": 12,
   "name": "Wizz Air",
-  "summary": "The airline was among the companies reporting breaches in December, according to The Guardian.",
+  "summary": "The airline reported unauthorized access to email addresses and password hashes.",
   "source": "The Guardian",
   "url": "https://www.theguardian.com/technology/2026/dec/12/premier-inn-gumtree-jet2-cyber-attacks"
 }
