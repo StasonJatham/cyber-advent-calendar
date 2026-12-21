@@ -1,0 +1,7 @@
+{
+  "day": 21,
+  "name": "Keycloak",
+  "summary": "BleepingComputer reported possible exploitation of a Keycloak authentication flaw to take over user accounts, including administrator accounts.",
+  "source": "BleepingComputer",
+  "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/"
+}
