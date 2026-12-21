@@ -1,0 +1,7 @@
+{
+  "day": 1,
+  "name": "Linkhub (Amanda)",
+  "summary": "An attacker used an administrative feature of the Amanda service to access member records in November. The exposed information included account and profile data.",
+  "source": "Amanda",
+  "url": "https://amanda.co.kr/notice/breach-20261201.html"
+}
