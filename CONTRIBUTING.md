@@ -6,12 +6,14 @@ The form prepares one JSON file. Review it in GitHub, fork if prompted, propose 
 
 ## What qualifies
 
-Use a public company notice, regulatory filing or reputable news report dated December 1–24, 2026. Use the publication or notification date even if the incident occurred earlier.
+Use a public notice from the affected organization, regulatory filing or reputable news report dated December 1–24, 2026. Use the publication or notification date even if the incident occurred earlier.
 
-A source must name the affected company and confirm at least one of the following.
+All types of organizations qualify, including businesses, government agencies, schools, universities, hospitals, clubs and nonprofits. Confirmed unauthorized access is sufficient even when no data was stolen.
 
-- Someone accessed the company’s systems without authorization. If data theft remains uncertain, say so.
-- The company’s data was exposed or stolen. For a supplier incident, list a customer only if the source confirms that the customer’s data was exposed.
+A source must name the affected organization and confirm at least one of the following.
+
+- Someone accessed the organization’s systems or accounts without authorization. If data theft remains uncertain, say so.
+- The organization’s data was exposed or stolen. For a supplier incident, list a customer only if the source confirms that the customer’s data was accessed or exposed.
 
 Exclude phishing campaigns, attacks on product users, malicious downloads, vulnerability announcements, outages alone and unverified claims. For example, a confirmed intrusion into a retailer’s ordering system qualifies. A phishing email impersonating the retailer does not.
 
