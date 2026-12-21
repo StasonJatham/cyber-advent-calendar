@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readFileSync,readdirSync} from 'node:fs'
 const data=JSON.parse(readFileSync('public/reports.json'))
 const days=new Set(data.map(r=>r[0]))
-assert(data.length>=805)
+assert.equal(data.length,JSON.parse(readFileSync('archive.json')).length+readdirSync('reports').length)
+const filings=data.flatMap(r=>r[4].map(([,url])=>url)).filter(url=>url.startsWith('https://breachtally.com/notice/'))
+assert.equal(new Set(filings).size,filings.length,'Duplicate regulatory filing')
 assert(days.size>=20)
 for(const [d,name,kind,note,refs] of data){
   assert(d>=1&&d<=24&&name&&kind&&note)
-  assert(refs.length||name==='asgoodasnew')
+  assert(['Report','Customer notice'].includes(kind))
+  assert(refs.length)
   for(const [,url] of refs)assert.equal(new URL(url).protocol,'https:')
 }
 const html=readFileSync('public/index.html','utf8')

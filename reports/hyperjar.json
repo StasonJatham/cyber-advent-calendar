@@ -1,7 +1,7 @@
 {
-  "day": 18,
+  "day": 13,
   "name": "HyperJar",
-  "summary": "HyperJar reported a breach involving a technology supplier. The provider was not named in the report.",
-  "source": "The Record",
-  "url": "https://therecord.media/british-brands-report-wave-of-christmas-breaches"
+  "summary": "An intruder accessed personal and card details of some HyperJar customers through its card processor.",
+  "source": "HyperJar",
+  "url": "https://community.hyperjar.com/hc/en-us/articles/58563174789139-About-the-incident-12-13-December"
 }

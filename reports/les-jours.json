@@ -1,7 +1,7 @@
 {
   "day": 20,
   "name": "Les Jours",
-  "summary": "The French news outlet warned that attackers may have copied subscriber information, reading progress and protected passwords during a December 18 attack.",
+  "summary": "An intruder accessed the publisher’s systems. It was unclear whether subscriber information, reading progress or password hashes were copied.",
   "source": "FrenchBreaches",
   "url": "https://frenchbreaches.com/alertes/les-jours-cyberattaque-fuite-donnees-abonnes-mxv87o4uocug1k663a"
 }

@@ -1,5 +1,4 @@
 import './collect.mjs'
-const highlights=['Hornbach','YAZIO','DoorDash','Woolworths','Mixpanel','Liberty Mutual','HashiCorp','Australia Post','Latitude.sh','Yotpo','Deloitte','Douglas','Origin Energy','DEUTZ','Trend Micro','American Express','Flaconi','1Password','Booking.com','Shelly Cloud']
 import {readFileSync,writeFileSync} from 'node:fs'
 const data=JSON.parse(readFileSync('public/reports.json')).sort((a,b)=>b[0]-a[0])
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
@@ -19,7 +18,7 @@ const sun=icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16
 const share=icon('<path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/>')
 const doors=Array.from({length:24},(_,i)=>{
  const d=i+1,n=count(d)
- const inner='<b>'+num(d)+'</b><img alt="" src="gift'+(i%8)+'.svg"><strong>'+ escape(highlights[i]||data.find(r=>r[0]===d)?.[1]||'Closed')+'</strong><small>'+(n?n+(n===1?' report ↗':' reports ↗'):'No reports')+'</small>'
+ const inner='<b>'+num(d)+'</b><img alt="" src="gift'+(i%8)+'.svg"><strong>'+ escape(data.find(r=>r[0]===d)?.[1]||'Closed')+'</strong><small>'+(n?n+(n===1?' report ↗':' reports ↗'):'No reports')+'</small>'
  return n?'<a href="#dec-'+d+'" data-date="'+d+'">'+inner+'</a>':'<div>'+inner+'</div>'
 }).join('')
 const archive=data.map(([d,name,kind,note,refs],i)=>{
@@ -59,12 +58,12 @@ writeFileSync('public/index.html',`<!doctype html>
 <div class="bar"><h2>Report archive</h2><a href="#calendar">Calendar ↑</a></div>
 <div class="tools">
 <label>${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>')}<input type="search" aria-label="Search reports" placeholder="Search reports and sources"></label>
-<div id="types" role="group" aria-label="Report type">${['All reports','Campaigns','Customer notices'].map((s,i)=>'<button aria-pressed="'+(i===0)+'">'+s+'</button>').join('')}</div>
+<div id="types" role="group" aria-label="Report type">${['All reports','Customer notices'].map((s,i)=>'<button aria-pressed="'+(i===0)+'">'+s+'</button>').join('')}</div>
 <div class="dates"><button aria-label="Previous day" id="prev">${arrow}</button><button id="choose" aria-expanded="false" aria-controls="days">All dates</button><button aria-label="Next day" id="next">${arrow}</button><button id="clear" hidden>Clear filters ×</button></div>
 <div id="days" hidden><button>All dates</button>${Array.from({length:last},(_,i)=>'<button aria-label="December '+(i+1)+'">'+(i+1)+'</button>').join('')}</div>
 </div>
 <p id="status" role="status">${data.length} reports</p>
-<details><summary>About these reports</summary><p>Coverage runs from December 1 through ${last}, 2026. Dates reflect publication or notification. Several notices may cover one event. Older entries include campaigns. <a href="${repo}/blob/main/CONTRIBUTING.md#what-qualifies">What qualifies for new reports?</a></p></details>
+<details><summary>About these reports</summary><p>Coverage runs from December 1 through ${last}, 2026. Dates reflect publication or notification. Several notices may cover one event. Each report names a company affected by unauthorized access or data exposure. <a href="${repo}/blob/main/CONTRIBUTING.md#what-qualifies">What qualifies for new reports?</a></p></details>
 <p class="contribute">Missing a report? <a href="${repo}#add-a-report">Contribute on GitHub ↗</a></p>
 ${archive}
 </section></main>

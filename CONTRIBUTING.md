@@ -15,7 +15,7 @@ A source must name the affected company and confirm at least one of the followin
 
 Exclude phishing campaigns, attacks on product users, malicious downloads, vulnerability announcements, outages alone and unverified claims. For example, a confirmed intrusion into a retailer’s ordering system qualifies. A phishing email impersonating the retailer does not.
 
-Check the archive, [open pull requests](https://github.com/StasonJatham/cyber-advent-calendar/pulls) and issues for the same incident under alternate names. Update existing reports when coverage repeats. Older archive entries may predate these rules.
+Check the archive, [open pull requests](https://github.com/StasonJatham/cyber-advent-calendar/pulls) and issues for the same incident under alternate names. Update existing reports when coverage repeats.
 
 ## Add a report manually
 
