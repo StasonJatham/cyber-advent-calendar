@@ -4,19 +4,32 @@
 
 The form prepares one JSON file. Review it in GitHub, fork if prompted, propose the change on a new branch and choose **Create pull request**. If GitHub loses the draft during sign-in, return to the form and download the file. Add it under [reports/](https://github.com/StasonJatham/cyber-advent-calendar/tree/main/reports).
 
+## What qualifies
+
+Use a public company notice, regulatory filing or reputable news report dated December 1–24, 2026. Use the publication or notification date even if the incident occurred earlier.
+
+A source must name the affected company and confirm at least one of the following.
+
+- Someone accessed the company’s systems without authorization. If data theft remains uncertain, say so.
+- The company’s data was exposed or stolen. For a supplier incident, list a customer only if the source confirms that the customer’s data was exposed.
+
+Exclude phishing campaigns, attacks on product users, malicious downloads, vulnerability announcements, outages alone and unverified claims. For example, a confirmed intrusion into a retailer’s ordering system qualifies. A phishing email impersonating the retailer does not.
+
+Check the archive, [open pull requests](https://github.com/StasonJatham/cyber-advent-calendar/pulls) and issues for the same incident under alternate names. Update existing reports when coverage repeats. Older archive entries may predate these rules.
+
 ## Add a report manually
 
 1. Search the [archive](https://xmas.karlcloud.de/#archive) for the organization and incident first.
-2. [Create a report on GitHub](https://github.com/StasonJatham/cyber-advent-calendar/new/main/reports). Sign in and fork if prompted. Name the file after the organization and date, for example `example-library-12.json`.
+2. [Create a report on GitHub](https://github.com/StasonJatham/cyber-advent-calendar/new/main/reports). Sign in and fork if prompted. Name the file after the organization and date, for example `example-retail-12.json`.
 3. Paste this example and replace all five values.
 
 ```json
 {
   "day": 12,
-  "name": "Example Library",
-  "summary": "The library reported a disruption to its online catalog. It said it was still investigating whether personal data was affected.",
-  "source": "Example Library",
-  "url": "https://library.example/security-notice"
+  "name": "Example Retail",
+  "summary": "The retailer confirmed unauthorized access to its order system. It said it was still investigating whether personal data was affected.",
+  "source": "Example Retail",
+  "url": "https://retail.example/security-notice"
 }
 ```
 

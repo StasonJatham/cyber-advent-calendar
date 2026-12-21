@@ -9,7 +9,7 @@ const count=d=>data.filter(r=>r[0]===d).length
 const repo='https://github.com/StasonJatham/cyber-advent-calendar'
 const url='https://xmas.karlcloud.de/'
 const title='Cyber Advent Calendar 2026 | December Cyberattacks & Data Breaches'
-const desc='Explore '+data.length+' cybersecurity reports from December 1–'+last+', 2026. Browse by reporting date, organization or campaign.'
+const desc='Explore '+data.length+' cybersecurity reports from December 1–'+last+', 2026. Browse by reporting date, company or source.'
 const alt=data.length+' cyber reports in '+last+' days. December 2026 Cyber Advent Calendar with a pixel-art computer in a Santa hat, a glowing skull and Christmas gifts'
 const icon=paths=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>'
 const arrow=icon('<path d="m9 6 6 6-6 6"/>')
@@ -64,7 +64,7 @@ writeFileSync('public/index.html',`<!doctype html>
 <div id="days" hidden><button>All dates</button>${Array.from({length:last},(_,i)=>'<button aria-label="December '+(i+1)+'">'+(i+1)+'</button>').join('')}</div>
 </div>
 <p id="status" role="status">${data.length} reports</p>
-<details><summary>About these reports</summary><p>Coverage runs from December 1 through ${last}, 2026. Dates reflect publication or notification. Several notices may cover one event. Reports include campaigns, customer notices and regulatory filings. Campaigns can target users without compromising the maker.</p></details>
+<details><summary>About these reports</summary><p>Coverage runs from December 1 through ${last}, 2026. Dates reflect publication or notification. Several notices may cover one event. Older entries include campaigns. <a href="${repo}/blob/main/CONTRIBUTING.md#what-qualifies">What qualifies for new reports?</a></p></details>
 <p class="contribute">Missing a report? <a href="${repo}#add-a-report">Contribute on GitHub ↗</a></p>
 ${archive}
 </section></main>
@@ -79,9 +79,9 @@ ${archive}
 </footer>
 <dialog id="contribute" aria-labelledby="formtitle">
 <div class="bar"><h2 id="formtitle">Add a report</h2><button aria-label="Close form" id="closeForm">✕</button></div>
-<p>Use public information only. Check the <a href="#archive" id="find">archive</a> for duplicates first.</p>
+<p>Name a company with confirmed unauthorized access or data exposure. No phishing campaigns. <a href="${repo}/blob/main/CONTRIBUTING.md#what-qualifies">Full criteria</a>. Check the <a href="#archive" id="find">archive</a> for duplicates first.</p>
 <form id="reportForm" method="dialog">
-<label>Organization or campaign<input name="name" required maxlength="160" autofocus></label>
+<label>Affected company<input name="name" required maxlength="160" autofocus></label>
 <label>Day reported (December 1–24, 2026)<input name="day" type="number" inputmode="numeric" min="1" max="24" required></label>
 <label>What happened? <span>Brief summary in English</span><textarea name="summary" rows="3" maxlength="800" required></textarea></label>
 <label>Source name<input name="source" required maxlength="100" placeholder="Publisher or organization"></label>

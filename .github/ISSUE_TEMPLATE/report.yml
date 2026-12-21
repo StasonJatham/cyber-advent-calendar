@@ -4,11 +4,11 @@ title: "[Report] "
 body:
   - type: markdown
     attributes:
-      value: "Search the [calendar](https://xmas.karlcloud.de/#archive) first. Everything here is public. Do not include personal data, leaked material or private messages."
+      value: "For new reports, check [what qualifies](https://github.com/StasonJatham/cyber-advent-calendar/blob/main/CONTRIBUTING.md#what-qualifies). Search the [calendar](https://xmas.karlcloud.de/#archive) first. Everything here is public. Do not include personal data, leaked material or private messages."
   - type: input
     id: name
     attributes:
-      label: Organization or campaign
+      label: Affected company
     validations:
       required: true
   - type: input
@@ -29,6 +29,6 @@ body:
     id: summary
     attributes:
       label: What should we add or correct?
-      description: A short English explanation is enough. Identify any unconfirmed claims.
+      description: Describe the confirmed unauthorized access or data exposure in English. Exclude phishing campaigns.
     validations:
       required: true
