@@ -68,6 +68,15 @@ writeFileSync('public/index.html',`<!doctype html>
 <p class="contribute">Missing a report? <a href="${repo}#add-a-report">Contribute on GitHub ↗</a></p>
 ${archive}
 </section></main>
+<footer>
+<span>Built with <svg role="img" aria-label="love" width="17" height="15" viewBox="0 0 11 9" shape-rendering="crispEdges"><path fill="#ef476f" d="M1 0h3v1h1v1h1V1h1V0h3v1h1v4h-1v1H9v1H8v1H7v1H4V8H3V7H2V6H1V5H0V1h1z"/><path fill="#ffd7df" d="M1 1h2v1H2v1H1z"/></svg> by <strong>Karl Machleidt</strong></span>
+<div>
+<a href="https://www.linkedin.com/in/karl-machleidt/" aria-label="LinkedIn" title="LinkedIn">${icon('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 11v6m4-6v6m0-3.5a3 3 0 0 1 6 0V17M7.5 7.3v.2" stroke-width="2.3"/>')}</a>
+<a href="https://github.com/StasonJatham" aria-label="GitHub" title="GitHub">${icon('<path d="M9 22v-3c-3.8 1.2-4.1-1.6-5.8-2.1M15 22v-3.9a3.3 3.3 0 0 0-1-2.5c3.4-.4 7-1.7 7-7 0-1.5-.5-2.7-1.5-3.7.2-.8.3-2-.2-3.1-1.4 0-3.2 1-4 1.6a13 13 0 0 0-6.6 0c-.8-.6-2.6-1.6-4-1.6-.5 1.1-.4 2.3-.2 3.1A5.2 5.2 0 0 0 3 8.6c0 5.3 3.6 6.6 7 7a3.3 3.3 0 0 0-1 2.5V19"/>')}</a>
+<a href="https://tea.karlcloud.de/explore/repos" aria-label="Gitea" title="Gitea">${icon('<path d="M5 6h17l-2 11a3 3 0 0 1-3 2H10a3 3 0 0 1-3-2L5 6Zm0 0C0 5 0 13 6 13"/><path d="M14 6v4l-3 2 4 4 3-3-4-3" stroke-width="1.5"/>')}</a>
+<a href="https://karl.fail/" aria-label="karl.fail" title="karl.fail">${icon('<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>')}</a>
+</div>
+</footer>
 <dialog id="contribute" aria-labelledby="formtitle">
 <div class="bar"><h2 id="formtitle">Add a report</h2><button aria-label="Close form" id="closeForm">✕</button></div>
 <p>Use public information only. Check the <a href="#archive" id="find">archive</a> for duplicates first.</p>

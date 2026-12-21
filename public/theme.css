@@ -5,7 +5,7 @@
 *{box-sizing:border-box}
 body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.5 system-ui,sans-serif}
 [hidden],html:not(.js) :is(.tools,nav button){display:none!important}
-nav,main{width:min(1120px,91%);margin:auto}
+nav,main,footer{width:min(1120px,91%);margin:auto}
 nav,button,nav a,.bar,.dates,.tools label,#types,.hero,#browse{display:flex;align-items:center}
 nav{gap:10px;height:80px}
 a{color:var(--link);text-decoration:none;font-weight:600}
@@ -51,7 +51,14 @@ em{margin:0 6px}
 #doors small{color:var(--sub);margin-top:5px;font-size:13px}
 #doors>div{background:transparent;box-shadow:none;border-style:dashed;color:var(--sub)}
 #doors>div img{filter:grayscale(1);opacity:.45}
-#archive{margin:72px 0 90px}
+#archive{margin:72px 0 40px}
+footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:16px 64px 22px 0;font-size:14px;color:var(--sub)}
+footer span svg{vertical-align:-2px}
+footer strong{color:var(--fg)}
+footer div{display:flex;gap:4px}
+footer a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:var(--sub)}
+footer a:is(:hover,:focus-visible){color:var(--accent);background:var(--tint)}
+@media(max-width:760px){footer{flex-direction:column;padding:22px 0 74px;gap:4px}}
 .bar a,.refs a,summary{display:inline-flex;align-items:center;min-height:44px}
 summary{display:list-item;cursor:pointer;line-height:44px}
 details{margin-bottom:14px}
