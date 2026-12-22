@@ -19,6 +19,8 @@ Exclude phishing campaigns, attacks on product users, malicious downloads, vulne
 
 Check the archive, [open pull requests](https://github.com/StasonJatham/cyber-advent-calendar/pulls) and issues for the same incident under alternate names. Update existing reports when coverage repeats.
 
+Use the [research directory](SOURCES.md) to find public notices. Add a stable link there when a new register or news outlet yields multiple qualifying reports.
+
 ## Add a report manually
 
 1. Search the [archive](https://xmas.karlcloud.de/#archive) for the organization and incident first.

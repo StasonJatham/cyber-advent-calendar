@@ -4,6 +4,8 @@
 
 Search public cybersecurity reports from December 1–24, 2026 by date, organization or source. Reports cover named organizations with confirmed unauthorized access or data exposure.
 
+[Research sources and public breach registers](SOURCES.md)
+
 [![December 2026 Cyber Advent Calendar with the latest report count](https://xmas.karlcloud.de/cyber-advent-linkedin.png)](https://xmas.karlcloud.de/)
 
 ## Add a report
