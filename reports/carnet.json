@@ -1,0 +1,7 @@
+{
+  "day": 4,
+  "name": "Croatian Academic and Research Network (CARNET)",
+  "summary": "A supplier incident exposed 24,545 user records, including names, identifiers and email addresses. Grades and passwords were not included.",
+  "source": "CARNET",
+  "url": "https://www.carnet.hr/obavijest-o-sigurnosnom-incidentu-u-infrastrukturi-vanjskog-dobavljaca/"
+}
