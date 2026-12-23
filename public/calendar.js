@@ -1,3 +1,4 @@
+import {valid,matches as matchesAlert} from './match.mjs'
 const $=s=>document.querySelector(s)
 const root=document.documentElement
 root.classList.add('js')
@@ -48,10 +49,11 @@ snowfall(!motion.matches)
 
 const archive=$('#archive'),query=$('input'),days=$('#days')
 const rows=Array.from(document.querySelectorAll('article'),row=>({
+  name:row.querySelector('h3').textContent,summary:row.querySelector('p').textContent,
   row,day:+row.dataset.day,kind:row.dataset.kind,text:row.textContent.toLowerCase()
 }))
 const types=[...$('#types').children],dates=[...days.children]
-let day=0,type=0
+let day=0,type=0,filters=[]
 function expand(on){
   days.hidden=!on
   $('#choose').ariaExpanded=String(on)
@@ -61,7 +63,7 @@ function update(){
  let total=0
  for(const item of rows){
    const matches=[true,item.kind==='Customer notice']
-   item.row.hidden=!!((day&&day!==item.day)||!matches[type]||!item.text.includes(term))
+   item.row.hidden=!!((day&&day!==item.day)||!matches[type]||!item.text.includes(term)||(filters.length&&!filters.some(f=>matchesAlert(f,item))))
    if(!item.row.hidden)total++
  }
  types.forEach((b,i)=>b.ariaPressed=String(i===type))
@@ -69,12 +71,14 @@ function update(){
  $('#choose').textContent=(day?'Dec '+day:'All dates')+'  ▾'
  $('#prev').disabled=day===1
  $('#next').disabled=day===dates.length-1
- $('#clear').hidden=!(day||type||query.value)
+ $('#active-alert').hidden=!filters.length
+ $('#active-alert').textContent=filters.map(f=>[f.company&&'Company: '+f.company,f.description&&'Description: '+f.description].filter(Boolean).join(' · ')).join(' OR ')
+ $('#clear').hidden=!(day||type||query.value||filters.length)
  $('#status').textContent=total?total+' report'+(total===1?'':'s')+(day?' on December '+day:''):'No matches. Try another date or clear filters.'
 }
 function selectDay(d){
  day=d;expand(false);update()
- history.replaceState(null,'',day?'#dec-'+day:'#archive')
+ if(!filters.length)history.replaceState(null,'',day?'#dec-'+day:'#archive')
 }
 dates.forEach((b,i)=>b.onclick=()=>{selectDay(i);$('#choose').focus()})
 types.forEach((b,i)=>b.onclick=()=>{type=i;update()})
@@ -82,14 +86,26 @@ $('#choose').onclick=()=>expand(days.hidden)
 $('#prev').onclick=()=>selectDay(day?day-1:dates.length-1)
 $('#next').onclick=()=>selectDay(day+1)
 query.oninput=update
-function reset(){query.value='';type=0;selectDay(0)}
+function reset(){filters=[];query.value='';type=0;selectDay(0)}
 $('#clear').onclick=()=>{reset();query.focus({preventScroll:true})}
-$('#browse').onclick=()=>{type=day=0;query.value='';expand(false);update()}
+$('#browse').onclick=()=>{filters=[];type=day=0;query.value='';expand(false);update()}
 function openDay(d){
+ filters=[]
  query.value='';type=0;selectDay(d)
  archive.focus({preventScroll:true});archive.scrollIntoView()
 }
 function route(){
+ filters=[]
+ if(location.hash.startsWith('#matches=')){
+  try{
+   const pairs=JSON.parse(decodeURIComponent(location.hash.slice(9)))
+   if(Array.isArray(pairs)&&pairs.length<=20&&pairs.every(p=>Array.isArray(p)&&p.length===2&&valid(...p)))
+    filters=pairs.map(([company,description])=>({company,description}))
+  }catch{}
+  query.value='';type=day=0;expand(false);update()
+  archive.focus({preventScroll:true});archive.scrollIntoView()
+  return
+ }
  const d=Number(location.hash.split('#dec-')[1])
  if(d>0&&dates[d])openDay(d)
  else if(location.hash==='#archive'){query.value='';type=day=0;update()}

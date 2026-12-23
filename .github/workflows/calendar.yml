@@ -20,6 +20,14 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
+      - run: node --test alerts/test.mjs
+      - working-directory: alerts
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          sudo systemctl start postgresql
+          sudo -u postgres createuser "$(id -un)"
+          sudo -u postgres createdb -O "$(id -un)" alerts_test
+          PGHOST=/var/run/postgresql PGDATABASE=alerts_test node integration.mjs
       - run: node build.mjs
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends imagemagick librsvg2-bin
       - run: TMPDIR="$RUNNER_TEMP" sh social.sh && node check.mjs
