@@ -1,0 +1,7 @@
+{
+  "day": 3,
+  "name": "Primagaz",
+  "summary": "Unauthorized access at mail provider Maileva exposed payment reminder letters sent to Primagaz customers. The letters included customer references, addresses and billing details.",
+  "source": "FrenchBreaches",
+  "url": "https://frenchbreaches.com/alertes/primagaz-fuite-donnees-clients-cyberattaque-maileva-mx7plfcjggi64brzyk"
+}
