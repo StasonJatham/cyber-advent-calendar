@@ -8,6 +8,8 @@ Search [the dataset](https://xmas.karlcloud.de/reports.json), report files, open
 
 If a portal blocks automated requests or times out, mark it as unchecked. Try the public notice in a browser or a dated regulator release. The December 22 link check encountered restrictions on Vermont, SEC, ICO, OAIC, Philippines NPC, Dark Reading and FrenchBreaches, and timeouts on NSW, Hong Kong PCPD and Colombia SIC.
 
+**December 23 access check.** The new links for Montana, both ICO datasets, Lithuania, Ontario, Queensland, the Philippines and OAIC undertakings were visible in search results but challenged direct automated requests. Treat live coverage as unchecked until the underlying notice opens. An empty scrape is not evidence that no incidents occurred.
+
 ## Public registers and filings
 
 | Coverage | Where to look | What to check |
@@ -19,8 +21,45 @@ If a portal blocks automated requests or times out, mark it as unchecked. Try th
 | US, West | [California](https://oag.ca.gov/privacy/databreach/list) · [Oregon](https://justice.oregon.gov/consumer/DataBreach/) · [Washington](https://www.atg.wa.gov/data-breach-notifications) | Check the filing, sample letter and incident interval. Similar company names can refer to different legal entities. |
 | US, health and listed companies | [HHS OCR breach portal](https://ocrportal.hhs.gov/ocr/breach/breach_frontpage.jsf) · [SEC EDGAR](https://www.sec.gov/edgar/search/) | Look at the submission date and type of breach. Read Form 8-K items 1.05 and 8.01 for actual evidence of access. |
 | Canada | [Alberta breach decisions](https://oipc.ab.ca/decisions/breach-notification-decisions/) · [Federal commissioner](https://www.priv.gc.ca/en/opc-news/news-and-announcements/) | Check the decision date and whether a recent investigation concerns an older notification. |
+| Australia, state agencies | [Queensland OIC](https://www.oic.qld.gov.au/community/data-breach-notices) · [NSW IPC](https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications) | Open the agency notice. These lists cover public notifications, including cases where individuals cannot be notified directly. Separate publication, incident and expiry dates. |
+| US, additional state filings | [Delaware DOJ](https://attorneygeneral.delaware.gov/fraud/cpu/securitybreachnotification/database/) · [Delaware open data](https://data.delaware.gov/Public-Safety/Data-Security-Breach-Database/dir6-wx8v) · [Wisconsin DATCP](https://datcp.wi.gov/Pages/Programs_Services/DataBreachDatabase.aspx) · [Montana OCP](https://app.dojmt.gov/apps/DataBreach/src/reportTable.php?page=1) | Delaware offers two views of the same records. Compare the letter with the filing date. Montana has multiple date columns and linked files. Search Wisconsin by entity and verify what happened. |
+| US, historical | [Hawaii OCP](https://www.cca.hawaii.gov/ocp/notices/security-breach/) | Filter by breach type, then read the letter. Coverage starts at 1,000 affected residents. The newest visible filing in this review was from 2024. |
+| UK, closed cases | [ICO self-reported breaches](https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/self-reported-personal-data-breach-cases/) · [ICO cyber investigations](https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/cyber-investigations/) | Search both series for controller names. The first excludes referrals for investigation. Completion dates describe casework. Trace the original public disclosure before assigning a calendar day. |
 
-## Regulator decisions and public notices
+## Named cases by authority
+
+Reviewed December 23, 2026. **Notices** can provide early leads. **Decisions** often appear months or years later. Open the full text and check what was confirmed. A named respondent may be a processor, a complainant or an organization under investigation. Intake forms and aggregate totals do not identify victims.
+
+### Europe
+
+| Region | Authority and publication type | How to search |
+| --- | --- | --- |
+| Baltic states | [Lithuania VDAI notices](https://vdai.lrv.lt/lt/naujienos/) · [Estonia AKI news](https://www.aki.ee/search/type/news) | Search for `duomenų saugumo pažeidimo` and `andmeleke`. Distinguish initial reports from findings. |
+| Nordic countries | [Denmark decisions](https://www.datatilsynet.dk/afgoerelser/afgoerelser) · [Sweden IMY news](https://www.imy.se/nyheter/) | Filter for `Anmeldt brud på persondatasikkerheden` in Denmark. Search Swedish notices for `obehöriga`. |
+| Western Europe | [Netherlands AP news](https://autoriteitpersoonsgegevens.nl/actueel) · [Swiss FDPIC releases](https://www.edoeb.admin.ch/de/medienmitteilungen) | Search `datalek` or `Datenabfluss`. Check the relationship between the provider and each named customer. |
+| Southeast Europe | [Croatia AZOP notices](https://azop.hr/category/novosti/) · [Romania ANSPDCP news](https://www.dataprotection.ro/?page=allnews) | Search `povreda osobnih podataka` or `acces neautorizat`. Look for the affected controller in the text. |
+| Channel Islands | [Jersey OIC actions](https://jerseyoic.org/action-taken) · [Guernsey ODPA public statements](https://www.odpa.gg/news/public-statement) | Select public statements and read the findings. Exclude routine requests for access to personal information. |
+| EU and EEA cross-border cases | [EDPB final decisions](https://www.edpb.europa.eu/registers/register-of-final-one-stop-shop-decisions_en) | Search the lead authority and case reference. Follow the national decision when the European copy is redacted. |
+
+### Americas
+
+| Region | Authority and publication type | How to search |
+| --- | --- | --- |
+| Canada, federal | [OPC business investigations](https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/) · [OPC federal institutions](https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/) | Check both sectors and match joint investigations to the provincial report. |
+| Canada, provincial | [British Columbia investigations](https://www.oipc.bc.ca/reports/investigation-and-audit-reports/) · [Saskatchewan reports](https://oipc.sk.ca/reports/) · [Ontario cases of note](https://www.ipc.on.ca/en/cases-of-note) | Look for “Investigation Report” and “privacy breach”. Québec [stopped publishing the named list](https://www.cai.gouv.qc.ca/actualites/arret-diffusion-liste-declarations-incidents-de-confidentialite). |
+| Cayman Islands | [Ombudsman outcomes](https://www.ombudsman.ky/case-summaries/outcomes) | Select Data Protection decisions or enforcement orders. Check whether the organization is named. |
+| South America | [Uruguay URCDP resolutions](https://www.gub.uy/unidad-reguladora-control-datos-personales/institucional/normativa) · [Brazil ANPD decisions](https://www.gov.br/anpd/pt-br/centrais-de-conteudo/decisoes-em-processos-sancionadores) · [Peru ANPD notices](https://www.gob.pe/institucion/anpd/noticias) | Search `vulneración de seguridad`, `incidente de segurança` or `filtración`. Read the report attached to a decision and distinguish allegations from findings. |
+
+### Africa and Asia-Pacific
+
+| Region | Authority and publication type | How to search |
+| --- | --- | --- |
+| Kenya and Uganda | [Kenya ODPC 2026 determinations](https://odpc.go.ke/2026-determinations/index.html) · [Uganda PDPO Knowledge Center](https://pdpo.go.ug/knowledge-center) | Search the parties column in Kenya or “Decisions of the Office” in Uganda. Check whether the complaint was upheld and whether it concerns an actual breach. Do not copy complainants’ personal details. |
+| East Asia | [Korea PIPC releases](https://www.pipc.go.kr/np/cop/bbs/selectBoardList.do?bbsId=BS074&mCode=C020010000) · [Japan PPC press archive](https://www.ppc.go.jp/news/press/) | Search `개인정보 유출` or `과징금`. Select Japan’s fiscal year and check `行政上の対応` or `勧告`. |
+| Southeast Asia | [Philippines NPC orders](https://privacy.gov.ph/orders-2/) · [Singapore PDPC decisions](https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions) | Search `NPC BN` for notification orders or filter by Protection Obligation. Check whether access actually occurred. |
+| Australia and New Zealand | [OAIC enforceable undertakings](https://www.oaic.gov.au/privacy/privacy-assessments-and-decisions/privacy-decisions/enforceable-undertakings) · [NZ Privacy Commissioner statements](https://www.privacy.org.nz/tuhono-connect/statements-media-releases/) | Australian undertakings are retrospective. New Zealand statements can include active investigations. |
+
+## Other regulator and government starting points
 
 These pages publish selected cases. A complaint, investigation or fine alone does not establish access or exposure.
 
@@ -31,7 +70,7 @@ These pages publish selected cases. A complaint, investigation or fine alone doe
 | Continental Europe | [EDPB](https://www.edpb.europa.eu/) · [CNIL](https://www.cnil.fr/) · [UODO](https://uodo.gov.pl/) · [Garante](https://www.garanteprivacy.it/) · [AEPD](https://www.aepd.es/) | violation de données, wyciek danych, violazione dei dati, brecha de datos |
 | Hong Kong | [Government press releases](https://www.info.gov.hk/gia/general/today.htm) · [Government news](https://www.news.gov.hk/eng/) | Search for “information security incident” or 非法入侵. Check investigation updates for confirmed access. |
 | Asia | [Philippines NPC](https://privacy.gov.ph/category/news/press-releases/) · [Hong Kong PCPD](https://www.pcpd.org.hk/) · [Japan PPC](https://www.ppc.go.jp/) · [Korea PIPC](https://www.pipc.go.kr/) · [Singapore PDPC](https://www.pdpc.gov.sg/) | data breach, 資料外洩, 不正アクセス, 個人情報漏えい, 개인정보 유출 |
-| Australia and New Zealand | [NSW public notifications](https://www.ipc.nsw.gov.au/privacy/MNDB-scheme/public-notifications) · [OAIC](https://www.oaic.gov.au/news/media-centre) · [NZ Privacy Commissioner](https://www.privacy.org.nz/) | public notification register, cyber security update, privacy breach |
+| Australia and New Zealand | [OAIC](https://www.oaic.gov.au/news/media-centre) · [NZ Privacy Commissioner](https://www.privacy.org.nz/) | public notification register, cyber security update, privacy breach |
 | Latin America | [Brazil ANPD](https://www.gov.br/anpd/) · [Chile CMF](https://www.cmfchile.cl/) · [Colombia SIC](https://www.sic.gov.co/) | Search agency domains such as gov.br for “incidente de segurança” and “acesso não autorizado”. Try “acceso no autorizado” and “hecho esencial” in Spanish. |
 | South Africa | [Information Regulator enforcement notices](https://inforegulator.org.za/enforcement-notices/) | security compromise, POPIA, enforcement notice |
 
