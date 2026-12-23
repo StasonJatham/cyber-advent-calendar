@@ -42,11 +42,13 @@ writeFileSync('public/index.html',`<!doctype html>
 <link rel="preload" href="/jersey.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/theme.css">
 <script>try{document.documentElement.dataset.mode=localStorage.theme||''}catch{}</script>
-<script defer src="/calendar.js"></script>
+<script type="module" src="/calendar.js"></script>
+<script type="module" src="/alerts.mjs"></script>
 </head><body>
 <header><nav><a href="#" class="logo"><img src="/icon.svg" alt="">KarlCloud</a>
+<button id="alerts" aria-label="Get notified" title="Get notified" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9 1h2v2h3v2h2v6h2v4H2v-4h2V5h2V3h3zM6 7v5H5v1h10v-1h-1V7h-2V5H8v2zM8 16h4v2H8z" fill-rule="evenodd"/></svg><span>Get notified</span></button>
 <button id="snow" aria-label="Snowfall" title="Toggle snow">${snow}</button><button id="theme" aria-label="Switch theme">${moon}${sun}</button>
-<button id="share">${share} Share</button></nav></header>
+<button aria-label="Share" id="share">${share} <span>Share</span></button></nav></header>
 <main><div class="hero"><div><div class="eyebrow"><i></i> December 2026</div>
 <h1>Cyber Advent<br><span>Calendar</span></h1>
 <p>Explore cyberattacks and data breaches by the day they were reported.</p>
@@ -62,6 +64,7 @@ writeFileSync('public/index.html',`<!doctype html>
 <div class="dates"><button aria-label="Previous day" id="prev">${arrow}</button><button id="choose" aria-expanded="false" aria-controls="days">All dates</button><button aria-label="Next day" id="next">${arrow}</button><button id="clear" hidden>Clear filters ×</button></div>
 <div id="days" hidden><button>All dates</button>${Array.from({length:last},(_,i)=>'<button aria-label="December '+(i+1)+'">'+(i+1)+'</button>').join('')}</div>
 </div>
+<p id="active-alert" hidden style="overflow-wrap:anywhere"></p>
 <p id="status" role="status">${data.length} reports</p>
 <details><summary>About these reports</summary><p>Coverage runs from December 1 through ${last}, 2026. Dates reflect publication or notification. Several notices may cover one event. Each report names an organization affected by unauthorized access or data exposure. <a href="${repo}/blob/main/CONTRIBUTING.md#what-qualifies">What qualifies for new reports?</a></p></details>
 <p class="contribute">Missing a report? <a href="${repo}#add-a-report">Contribute on GitHub ↗</a></p>
@@ -76,6 +79,24 @@ ${archive}
 <a href="https://karl.fail/" aria-label="karl.fail" title="karl.fail">${icon('<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>')}</a>
 </div>
 </footer>
+<dialog id="notifications" aria-labelledby="alert-title">
+<div class="bar"><h2 id="alert-title">Get notified</h2><button aria-label="Close alerts" id="dismiss">✕</button></div>
+<p id="alert-status" role="status"></p>
+<form id="signup">
+<p id="alert-intro">Get an email when a new report matches your filters. Enter a company, a description, or both.</p>
+<label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com"></label>
+<div id="conditions">
+<label>Company name<input name="company" maxlength="120" placeholder="*Bank*" autocapitalize="off"></label>
+<label>Report description<input name="description" maxlength="120" placeholder="*ransomware*" autocapitalize="off"></label>
+<p>Use * for any text. Without * the whole field must match. Capitalization doesn’t matter. When you fill in both fields, both must match.</p>
+<div id="match-count" aria-live="polite"></div>
+</div>
+<div id="challenge"></div>
+<button type="submit">Send verification email</button>
+<p id="privacy">KarlCloud uses your email and filters to send alerts after you verify your email. Unconfirmed requests expire after 24 hours. Unsubscribe in one click to delete all alerts. Cloudflare Turnstile checks for abuse. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare privacy</a> · <a href="mailto:bot@karlcloud.de">Contact</a></p>
+</form>
+<div id="alert-controls"></div>
+</dialog>
 <dialog id="contribute" aria-labelledby="formtitle">
 <div class="bar"><h2 id="formtitle">Add a report</h2><button aria-label="Close form" id="closeForm">✕</button></div>
 <p>Name an organization with confirmed unauthorized access or data exposure. No phishing campaigns. <a href="${repo}/blob/main/CONTRIBUTING.md#what-qualifies">Full criteria</a>. Check the <a href="#archive" id="find">archive</a> for duplicates first.</p>
