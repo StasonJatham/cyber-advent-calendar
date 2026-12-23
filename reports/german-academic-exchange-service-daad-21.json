@@ -1,7 +1,7 @@
 {
   "day": 21,
   "name": "German Academic Exchange Service (DAAD)",
-  "summary": "Intruders accessed externally hosted systems, including a monitoring tool and a learning platform. DAAD suspected that email addresses were among the data taken.",
+  "summary": "DAAD confirmed that intruders accessed data including email addresses on two externally hosted platforms, a monitoring tool and a learning platform. The extent of the incident remained under investigation.",
   "source": "DAAD via idw",
   "url": "https://nachrichten.idw-online.de/2026/12/21/it-sicherheitsvorfall-beim-daad"
 }
