@@ -124,16 +124,3 @@ dialog input:focus,dialog textarea:focus{border-color:var(--accent);box-shadow:0
 dialog button[type=submit],#editor{display:block;background:var(--accent);color:var(--bg);width:100%;text-align:center;border-radius:10px;padding:12px}
 #download{display:block;overflow-wrap:anywhere;padding:10px 0}
 #formError{font-weight:600;color:var(--fg)}
-#alerts{background:var(--accent);color:var(--bg);padding:0 14px;border:0}
-#notifications{padding:clamp(14px,4vw,25px)}
-#notifications h2{font:34px/1 Jersey;margin:0}
-#alert-status:not(:empty),#match-count:not(:empty){border-radius:10px;background:var(--tint);padding:10px 12px;color:var(--accent);font-size:14px;overflow-wrap:anywhere}
-#challenge{margin:12px auto;min-height:1px}
-#notifications button{padding:10px 14px}
-#notifications button:disabled{opacity:.62;cursor:progress}
-#notifications #privacy{font-size:12px;line-height:1.55;margin-bottom:0}
-#alert-controls>button{margin-top:12px;width:100%}
-@media(max-width:610px){#share span{display:none}#share svg{display:block}#alerts{padding:0 10px;gap:5px}}
-@media(max-width:460px){#alerts{font-size:13px;padding:0 7px;gap:4px}nav{gap:4px}.logo{font-size:22px}.logo img{display:none}}
-@media(max-width:370px){#alerts span{display:none}#alerts{padding:0}}
-@media(max-width:345px){.logo{font-size:21px}.logo img{display:none}}

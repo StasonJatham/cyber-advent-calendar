@@ -1,11 +1,6 @@
 import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const rows=JSON.parse(readFileSync('archive.json'))
-// Archive identities are frozen at adoption. Keep each new report filename on correction.
-import {createHash} from 'node:crypto'
-assert.equal(createHash('sha256').update(JSON.stringify(rows.map(([d,n,,,r])=>[d,n,r[0][1]]))).digest('hex'),
- '70b54660e417833781736e464b634ce22e111345fd8bbae304a79facaa7b4dc1','Archive identities changed. Preserve existing alert IDs before reordering or replacing rows.')
-const ids=rows.map((_,i)=>'advent-2026/archive/'+i)
 const adventDay=d=>Number.isInteger(d)&&d>=1&&d<=24
 assert(rows.every(([day])=>adventDay(day)),'Archive dates must be December 1–24')
 const key=name=>name.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
@@ -29,11 +24,6 @@ for(const file of readdirSync('reports',{withFileTypes:true}).sort((a,b)=>a.name
    assert(!seen.has(k),path+' repeats an organization on the same day or with the same source URL')
    seen.add(k)
  }
- ids.push("advent-2026/"+file.name.slice(0,-5))
  rows.push([day,name,'Report',summary,[[source,url]]])
 }
 writeFileSync('public/reports.json',JSON.stringify(rows))
-assert.equal(new Set(ids).size,rows.length)
-writeFileSync('public/alerts-feed.json',JSON.stringify(rows.map(([day,name,,summary,refs],i)=>({
- id:ids[i],date:'2026-12-'+String(day).padStart(2,'0'),name,summary,source:refs[0][0],url:refs[0][1]
-}))))

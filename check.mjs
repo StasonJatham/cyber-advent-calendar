@@ -32,7 +32,7 @@ assert(html.includes('https://xmas.karlcloud.de/cyber-advent-linkedin.png'))
 const card=readFileSync('public/cyber-advent-linkedin.png')
 assert.equal(card.readUInt32BE(16),1200)
 assert.equal(card.readUInt32BE(20),627)
-if(process.argv[2])for(const file of ['index.html','calendar.js','alerts.mjs','match.mjs','alerts-feed.json','theme.css','terminal.svg','reports.json','cyber-advent-linkedin.png','robots.txt','sitemap.xml','jersey.ttf']){
+if(process.argv[2])for(const file of ['index.html','calendar.js','theme.css','terminal.svg','reports.json','cyber-advent-linkedin.png','robots.txt','sitemap.xml','jersey.ttf']){
  const response=await fetch(new URL(file==='index.html'?'/':file,process.argv[2]))
  assert.equal(response.status,200,file)
  if(file!=='index.html'){
@@ -49,7 +49,3 @@ for(const field of ['day','name','summary','source','url']){
  assert(new RegExp('<(input|textarea) name="'+field+'"[^>]*required').test(html),field)
 }
 assert(html.includes('/issues/new?template=report.yml'))
-const feed=JSON.parse(readFileSync('public/alerts-feed.json'))
-assert.equal(new Set(feed.map(r=>r.id)).size,data.length)
-assert.deepEqual(feed.map(({name,summary,url})=>[name,summary,url]),data.map(r=>[r[1],r[3],r[4][0][1]]))
-assert(html.includes('id="alerts"')&&html.includes('id="signup"'))
