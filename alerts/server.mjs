@@ -88,6 +88,8 @@ function connect(){
   try{
    if(type==='publish'){
     dirty=true
+    // Pages can still serve the previous revision when GitHub signals completion.
+    setTimeout(()=>{dirty=true;void wake()},60000)
     result={status:await wake()?202:503}
    }else{
     result=await tx(q=>action(q,type,data))
