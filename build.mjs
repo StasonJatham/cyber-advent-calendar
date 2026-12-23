@@ -93,7 +93,7 @@ ${archive}
 </div>
 <div id="challenge"></div>
 <button type="submit">Send verification email</button>
-<p id="privacy">KarlCloud uses your email and filters to send alerts after you verify your email. Unconfirmed requests expire after 24 hours. Unsubscribe in one click to delete all alerts. Cloudflare Turnstile checks for abuse. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare privacy</a> · <a href="mailto:bot@karlcloud.de">Contact</a></p>
+<p id="privacy">KarlCloud uses your email and filters to send alerts after you verify your email. Unconfirmed requests expire after 24 hours. Unsubscribe in one click to delete all alerts. Cloudflare Turnstile checks for abuse. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noreferrer">Cloudflare privacy</a> · <a id="alert-contact" href="https://karl.fail/">Contact</a></p>
 </form>
 <div id="alert-controls"></div>
 </dialog>

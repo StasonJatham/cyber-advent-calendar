@@ -92,6 +92,7 @@ async function fromLink(){
   button(controls,'Subscribe again',signup)
  }
 }
+$('#alert-contact').href='mailto:bot@karlcloud.de'
 $('#alerts').onclick=()=>signup()
 $('#dismiss').onclick=()=>modal.close()
 modal.onclose=()=>{form.reset();controls.replaceChildren();if(widget!==undefined){turnstile.remove(widget);widget=undefined}}
