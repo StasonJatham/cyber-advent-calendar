@@ -91,6 +91,14 @@ The December 22 snapshot of 752 reports cited BleepingComputer 42 times, The Rec
 - **Nordic and Asian releases** — [Via TT](https://via.tt.se/) and [NTB](https://kommunikasjon.ntb.no/) carry company statements. Check [HKEXnews](https://www.hkexnews.hk/) for listed company disclosures and [Security Measures Lab](https://rocket-boys.co.jp/security-measures-lab/) for Japanese reporting.
 - **Incident indexes** — [MVC CyberRadar](https://www.mvc-computertechnik.de/cyberradar/) · [Kopexa](https://kopexa.com/de/cyberangriff-radar/jahr/2026) · [Security Incidents](https://www.security-incidents.de/sicherheitsvorfall-datenbank/) · [KonBriefing](https://konbriefing.com/de-topics/hackerangriff-deutschland.html) · [FrenchBreaches](https://frenchbreaches.com/) · [Fuites Infos](https://fuitesinfos.fr/) · [Japanese disclosure calendar](https://jouhourouei.clipmaster.jp/) · [Have I Been Pwned](https://haveibeenpwned.com/). Verify claims independently.
 
+### Additional regional coverage
+
+- **German-speaking Europe** — [Nau.ch](https://www.nau.ch/) covers Swiss retail and transport notices. [t-online](https://www.t-online.de/) follows German loyalty programs and their providers. [ORF Vorarlberg](https://vorarlberg.orf.at/) covers local employers in Austria.
+- **France and Spain** — [01net](https://www.01net.com/) covers software providers and integrations. [ADSLZone](https://www.adslzone.net/) and [laSexta](https://www.lasexta.com/) report consumer notices from airlines and utilities.
+- **Italy, Greece and Poland** — [la Repubblica Torino](https://torino.repubblica.it/) covers local services, [Internazionale](https://www.internazionale.it/) carries international wire reports, [To Vima](https://www.tovima.com/) covers Greek banking and [Dziś w Polsce](https://dziswpolsce.pl/) covers Polish delivery platforms.
+- **South Korea** — [TV Chosun](https://news.tvchosun.com/) and [The Korea Economic Daily](https://www.hankyung.com/) cover employee records and financial sector disclosures.
+- **Latin America** — [Convergência Digital](https://convergenciadigital.com.br/) covers Brazilian healthcare incidents. Check [El Comercio](https://elcomercio.pe/) in Peru, [Salta en Directo](https://saltaendirecto.com/) in Argentina and [Metro Libre](https://www.metrolibre.com/) in Panama for company and government notices.
+
 ## Keep this directory useful
 
 During each review, add newly productive news outlets and public registers here. Prefer stable section or directory links. Include region, language or a useful search term, and note coverage gaps. Keep individual case links in their reports or dated research notes. Replace stale links when a publisher moves its archive.
